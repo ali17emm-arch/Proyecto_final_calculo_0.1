@@ -1,0 +1,118 @@
+/* Un color para cada sección */
+#primero, .nav-secciones a[href="#primero"] { --color: #c2185b; --suave: #fde4ee; }
+#segundo, .nav-secciones a[href="#segundo"] { --color: #1565c0; --suave: #e3f0fd; }
+#tercero, .nav-secciones a[href="#tercero"] { --color: #6a1b9a; --suave: #f1e5f8; }
+#cuarto,  .nav-secciones a[href="#cuarto"]  { --color: #2e7d32; --suave: #e6f4e7; }
+
+html { scroll-behavior: smooth; }
+
+/* Botón normal: solo el borde con su color */
+.nav-secciones a {
+    border: 3px solid var(--color) !important;
+    transition: background-color .3s, color .3s;
+}
+
+/* Botón activo: relleno con su color */
+body:has(#primero:target) .nav-secciones a[href="#primero"],
+body:has(#segundo:target) .nav-secciones a[href="#segundo"],
+body:has(#tercero:target) .nav-secciones a[href="#tercero"],
+body:has(#cuarto:target)  .nav-secciones a[href="#cuarto"] {
+    background: var(--color) !important;
+    color: #ffffff !important;
+}
+
+/* Sección a la que se llegó */
+.recuadro { scroll-margin-top: 90px; transition: background-color .5s; }
+
+.recuadro:target {
+    background: var(--suave) !important;
+    border: 4px solid var(--color) !important;
+}
+
+.recuadro:target h2 { color: var(--color) !important; }
+.recuadro:target p  { color: #1c1c28 !important; }
+
+/* En computadora los botones se quedan visibles al bajar */
+@media screen and (min-width: 769px) {
+    body > header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    .recuadro { scroll-margin-top: 140px; }
+}
+
+
+/* =========================================
+   REDISEÑO DEL MENÚ DE SECCIONES
+   ========================================= */
+
+.nav-secciones {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px;
+    margin: 20px auto;
+    max-width: 1100px;
+}
+
+/* Botones individuales */
+.nav-secciones a {
+    flex: 1 1 210px;
+    max-width: 260px;
+    min-height: 65px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 18px;
+    border-radius: 14px;
+
+    background: #ffffff;
+    color: var(--color);
+
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    line-height: 1.4;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+.nav-secciones a:hover {
+    background: var(--color);
+    color: #ffffff;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Efecto al presionar */
+.nav-secciones a:active {
+    transform: scale(0.97);
+}
+
+/* Adaptación para celulares */
+@media screen and (max-width: 768px) {
+    .nav-secciones {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .nav-secciones a {
+        flex: 1 1 100%;
+        max-width: none;
+        min-height: 52px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,33 @@
+.tabla-lateral {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 15px;
+    text-align: left;
+}
+
+.tabla-lateral td {
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+.tabla-lateral td:first-child {
+    background-color: #174a8b;
+    color: white;
+    font-weight: bold;
+    width: 30%;
+}
+
+.tabla-lateral td:last-child {
+    background-color: #eef4fb;
+    color: #222;
+}
+
+.tabla-lateral tr:hover td:last-child {
+    background-color: #dce9f7;
+}
+
+.parrafo_3{ 
+    font-size: 30px;
+    color: #222;
+}

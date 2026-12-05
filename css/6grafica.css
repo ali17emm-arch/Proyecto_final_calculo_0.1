@@ -1,0 +1,290 @@
+
+/* ==================================
+   SECCIÓN DE MODELADO
+================================== */
+
+.seccion-modelado {
+    padding: 25px;
+    margin: 30px auto;
+}
+
+.seccion-modelado h1 {
+    color: #174a8b;
+    margin-bottom: 20px;
+}
+
+/* Fórmula principal */
+
+.formula-principal {
+    background: #12365c;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    border-radius: 12px;
+    margin: 25px auto;
+}
+
+.formula-etiqueta {
+    color: #f0c75e;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.formula-principal p {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: bold;
+    margin: 12px 0 0;
+}
+
+/* Variables */
+
+.variables-modelo {
+    line-height: 2;
+    padding-left: 30px;
+    color: #34495e;
+}
+
+/* Tabla de fórmulas */
+
+.tabla-formula {
+    max-width: 800px;
+    margin: 25px auto 35px;
+    border: 1px solid #dce5ef;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+}
+
+.fila-formula {
+    display: grid;
+    grid-template-columns: 35% 65%;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5ebf2;
+    gap: 10px;
+}
+
+.fila-formula:last-child {
+    border-bottom: none;
+}
+
+.fila-formula span {
+    color: #174a8b;
+    font-weight: bold;
+}
+
+.fila-formula strong {
+    color: #34495e;
+    text-align: center;
+}
+
+.fila-formula.resultado {
+    background: #edf3fa;
+    border-left: 5px solid #e5a900;
+}
+
+/* ==================================
+   CONTENEDOR DE LA GRÁFICA
+================================== */
+
+.grafica-seccion {
+    background: #ffffff;
+    border: 1px solid #dce5ef;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 35px auto;
+    box-shadow: 0 8px 25px rgba(20, 50, 80, 0.09);
+}
+
+/* Encabezado */
+
+.grafica-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.grafica-subtitulo {
+    color: #b28722;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.grafica-encabezado h2 {
+    color: #174a8b;
+    font-size: 23px;
+    margin: 8px 0;
+}
+
+.grafica-encabezado p {
+    color: #68788b;
+    margin: 0;
+    font-size: 14px;
+}
+
+.indicador-grafica {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #eaf5ee;
+    color: #287347;
+    border-radius: 20px;
+    padding: 9px 14px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.indicador-punto {
+    width: 9px;
+    height: 9px;
+    background: #32a66a;
+    border-radius: 50%;
+}
+
+/* Datos superiores */
+
+.datos-grafica {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.dato {
+    background: #f0f5fa;
+    border-radius: 10px;
+    padding: 15px 10px;
+    text-align: center;
+    border-bottom: 3px solid #174a8b;
+}
+
+.dato span {
+    display: block;
+    color: #66788b;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.dato strong {
+    color: #174a8b;
+    font-size: 20px;
+}
+
+.dato small {
+    font-size: 12px;
+}
+
+/* Área de dibujo */
+
+.grafica-contenedor {
+    width: 100%;
+    height: 340px;
+    position: relative;
+    background: #fbfdff;
+    border: 1px solid #e1e9f1;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#graficaSonido {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Leyenda */
+
+.leyenda-grafica {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+    color: #526579;
+    font-size: 13px;
+}
+
+.leyenda-grafica span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.leyenda-onda {
+    width: 25px;
+    height: 4px;
+    background: #174a8b;
+    border-radius: 5px;
+}
+
+.leyenda-amplitud {
+    width: 25px;
+    height: 3px;
+    background: #e5a900;
+}
+
+/* Fórmula inferior */
+
+.formula-grafica {
+    text-align: center;
+    background: #12365c;
+    color: #f0c75e;
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 20px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* Interpretación */
+
+.interpretacion-grafica {
+    background: #edf3fa;
+    border-left: 5px solid #e5a900;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 8px;
+}
+
+.interpretacion-grafica h2 {
+    color: #174a8b;
+    margin-top: 0;
+    font-size: 21px;
+}
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media (max-width: 650px) {
+
+    .seccion-modelado {
+        padding: 15px;
+    }
+
+    .grafica-seccion {
+        padding: 15px;
+    }
+
+    .datos-grafica {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grafica-contenedor {
+        height: 250px;
+    }
+
+    .fila-formula {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .grafica-encabezado h2 {
+        font-size: 19px;
+    }
+}

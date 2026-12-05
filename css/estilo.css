@@ -1,0 +1,397 @@
+* {
+box-sizing: border-box;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+margin: 0;
+padding: 100px;
+font-family: Arial, sans-serif;
+font-size: 1rem;
+line-height: 1.6;
+color: #203047;
+background-color: #c2d1f1;
+}
+
+header, main, footer {
+max-width: 1200px;
+margin: 0 auto;
+padding: 1.5rem;
+}
+
+.Matematicas {
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+}
+
+h1 {
+font-size: 3rem;
+line-height: 1.2;
+text-align: center;
+}
+
+.parrafo_1 {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: justify;
+}
+
+.parrafo_2 {
+    font-size: 18;
+    font-weight: bold;
+    text-align: justify;
+}
+
+.parrafo_1 , .parrafo_2{ 
+    padding: auto;
+    margin: 0;
+    margin-bottom: 15px;
+    padding-left: 10px;
+}
+
+.integrantes{
+    margin: 0;
+}
+
+.imagen {
+    display: block;
+    margin: 0;
+    width: 300px;
+}
+
+.imagen {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+}
+
+.contendor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contendor img {
+    width: 300px;
+}
+
+li {
+margin-bottom: 0.5rem;
+}
+
+figure {
+margin: 0;
+}
+img {
+max-width: 100%;
+height: auto;
+}
+
+.menu {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    font-family: Arial, sans-serif;
+}
+
+.menu summary {
+    width: 45px;
+    height: 45px;
+    background-color: #1e293b;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu summary::marker {
+    content: "";
+}
+
+.menu summary img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.menu ul {
+    width: 180px;
+    margin-top: 8px;
+    padding: 8px;
+    list-style: none;
+    background-color: #1e293b;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.menu ul li a {
+    display: block;
+    padding: 12px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.menu ul li a:hover {
+    background-color: #2563eb;
+}
+
+.menu details[open] summary {
+    background-color: #2563eb;
+}
+
+table {
+    width: 80%;
+    border-collapse: collapse;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: #123456;
+    color: white;
+}
+
+td {
+    background-color: #f2f2f2;
+}
+
+tr:hover td {
+    background-color: #dceeff;
+}
+
+@media (max-width: 48rem) {
+    .contenedor,.recuadro,.imagen,.menu,.contendor,.integrantes,.Matematicas,.parrafo_1,.parrafo_2{
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   DISTRIBUCIÓN DE CONCLUSIÓN Y REFERENCIAS
+   ========================================= */
+
+/* CONFIGURACIÓN DE LAS DOS SECCIONES */
+
+body > section.recuadro {
+    width: 96%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   1. CONCLUSIÓN
+   ========================================= */
+
+body > section.recuadro:first-of-type {
+    max-width: 1350px;
+    margin-top: 45px;
+    margin-bottom: 55px;
+
+    padding: 55px 85px;
+
+    background-color: #ffffff;
+
+    border-radius: 16px;
+    border: 1px solid rgba(32, 48, 71, 0.12);
+
+    box-shadow: 0 8px 25px rgba(32, 48, 71, 0.09);
+}
+
+/* TÍTULO */
+
+body > section.recuadro:first-of-type header {
+    max-width: 100%;
+    margin: 0 0 35px;
+    padding: 0;
+}
+
+body > section.recuadro:first-of-type h1 {
+    font-size: 40px;
+    text-align: center;
+    color: #203047;
+
+    padding-bottom: 20px;
+    margin: 0;
+
+    border-bottom: 4px solid #123456;
+}
+
+/* PÁRRAFOS */
+
+body > section.recuadro:first-of-type .parrafo_1 {
+    font-size: 19px;
+    font-weight: normal;
+
+    line-height: 2;
+    text-align: justify;
+
+    color: #203047;
+
+    padding: 0 10px;
+    margin-bottom: 27px;
+}
+
+body > section.recuadro:first-of-type .parrafo_1:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   2. REFERENCIAS BIBLIOGRÁFICAS
+   ========================================= */
+
+body > section.recuadro:last-of-type {
+    max-width: 1050px;
+
+    margin-top: 0;
+    margin-bottom: 45px;
+
+    padding: 30px 45px;
+
+    background-color: #ffffff;
+
+    border-radius: 13px;
+    border: 1px solid rgba(32, 48, 71, 0.12);
+
+    box-shadow: 0 5px 18px rgba(32, 48, 71, 0.07);
+}
+
+/* TÍTULO DE REFERENCIAS */
+
+body > section.recuadro:last-of-type header {
+    max-width: 100%;
+    margin: 0 0 20px;
+    padding: 0;
+}
+
+body > section.recuadro:last-of-type h1 {
+    font-size: 25px;
+    line-height: 1.4;
+
+    color: #203047;
+    text-align: center;
+
+    margin: 0;
+    padding-bottom: 14px;
+
+    border-bottom: 2px solid #123456;
+}
+
+/* PÁRRAFOS DE REFERENCIAS */
+
+body > section.recuadro:last-of-type .parrafo_1 {
+    font-size: 13px;
+    font-weight: normal;
+
+    line-height: 1.65;
+    text-align: left;
+
+    color: #203047;
+
+    margin: 0;
+    padding: 10px 8px;
+
+    border-bottom: 1px solid rgba(32, 48, 71, 0.10);
+}
+
+/* QUITAR BORDE DEL ÚLTIMO PÁRRAFO */
+
+body > section.recuadro:last-of-type .parrafo_1:last-child {
+    border-bottom: none;
+}
+
+/* =========================================
+   3. COMPUTADORAS GRANDES
+   ========================================= */
+
+@media (min-width: 1400px) {
+
+    body > section.recuadro:first-of-type {
+        padding: 65px 110px;
+    }
+
+    body > section.recuadro:first-of-type .parrafo_1 {
+        font-size: 20px;
+    }
+
+}
+
+/* =========================================
+   4. LAPTOPS
+   ========================================= */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+
+    body > section.recuadro:first-of-type {
+        padding: 40px 45px;
+    }
+
+    body > section.recuadro:first-of-type .parrafo_1 {
+        font-size: 17px;
+        line-height: 1.85;
+    }
+
+    body > section.recuadro:last-of-type {
+        padding: 25px 30px;
+    }
+
+}
+
+/* =========================================
+   5. CELULARES
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    body > section.recuadro:first-of-type {
+        padding: 25px 20px;
+        margin-top: 25px;
+        margin-bottom: 35px;
+    }
+
+    body > section.recuadro:first-of-type h1 {
+        font-size: 28px;
+    }
+
+    body > section.recuadro:first-of-type .parrafo_1 {
+        font-size: 15px;
+        line-height: 1.8;
+        text-align: left;
+
+        padding: 0 3px;
+        margin-bottom: 20px;
+    }
+
+    body > section.recuadro:last-of-type {
+        padding: 20px 15px;
+        margin-bottom: 25px;
+    }
+
+    body > section.recuadro:last-of-type h1 {
+        font-size: 20px;
+    }
+
+    body > section.recuadro:last-of-type .parrafo_1 {
+        font-size: 12px;
+        line-height: 1.6;
+        padding: 9px 5px;
+    }
+
+}

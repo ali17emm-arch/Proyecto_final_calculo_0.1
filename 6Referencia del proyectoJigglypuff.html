@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema_Calculo</title>
+    <link rel="stylesheet" href="css/calculo.css">
+    <link rel="stylesheet" href="css/6grafica.css">
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/calculo.css">
+    <link rel="stylesheet" href="css/limites.css">
+    <link rel="stylesheet" href="css/referencia.css">
+    <link rel="stylesheet" href="css/6periodo.css">
+    <link rel="stylesheet" href="css/6derivada.css">
+    <link rel="stylesheet" href="css/6aceleracion.css">
+     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/6derivada.js" defer></script>
+    <script src="js/6aceleracion.js" defer></script>
+    <script src="js/6periodo.js" defer></script>
+    <script src="js/6grafica.js" defer></script>
+    <link rel="icon" href="image/Mate.svg" type="imagen/x-icon">
+</head>
+<body>
+<main>
+    <nav class="menu" aria-label="Secciones">
+    <details>
+        <summary>
+            <img src="image/menu.png" alt="Menú">
+        </summary>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="1problematica.html">Problema</a></li>
+                <li><a href="2Prueba.limite.html">Funciones utilizadas</a></li>
+                <li><a href="3Cálculo Diferencial y Trigonometría.html">Cálculo Diferencial y Trigonometría</a></li>
+                <li><a href="4segunda derivada.html">Fisica del sonido</a></li>
+                <li><a href="5Neurociencia.html">Neurociencia y Sueño (Ondas Delta)</a></li>
+                <li><a href="7referencia y conclusion.html">Conclusión y Referencias Bibliográficas En APA7</a></li>
+            </ul>
+        </details>
+    </nav>
+</main>
+<header>
+    <h1>Referencia del proyecto: Jigglypuff</h1>
+</header>
+<h1>Análisis del canto de Jigglypuff</h1>
+<p class="parrafo_1">Jigglypuff es un personaje de la franquicia Pokémon conocido por su capacidad de cantar una melodía que provoca sueño en quienes la escuchan.</p>
+<p class="parrafo_1">De acuerdo con la Pokédex oficial, Jigglypuff puede interpretar una melodía relajante que hace que sus oyentes se duerman. Su canto se caracteriza por ser semejante a una canción de cuna.</p>
+<p class="parrafo_1">Para el proyecto, este personaje funcionará como referencia para estudiar un sonido que, dentro de la ficción, tiene la capacidad de provocar sueño.</p>
+<p class="parrafo_1">El objetivo será identificar las características de su canto y representarlas mediante un modelo matemático que permita analizar su comportamiento.</p>
+<h1>Características que se debe analizar</h1>
+<section class="recuadro">
+    <h1>1. Duración de las notas</h1>
+    <p class="parrafo_1">·Es el tiempo que permanece cada nota musical antes de cambiar a otra o producirse un silencio.</p>
+    <p class="parrafo_1">·Podemos medirla en segundos para identificar si Jigglypuff utiliza notas cortas, largas o una combinación de ambas.</p>
+    <p class="parrafo_1">·Esta información es importante porque permite establecer cuánto tiempo permanece una vibración antes de cambiar.</p>
+</section>
+<section class="recuadro">
+    <h1>2. Repetición rítmica</h1>
+    <p class="parrafo_1">Consiste en identificar si el canto presenta patrones que se repiten durante la melodía. Por ejemplo, si Jigglypuff repite una misma secuencia de notas, podemos estudiar la duración entre cada repetición y determinar si mantiene un ritmo constante.</p>
+</section>
+<section class="recuadro">
+    <h1>3. Tono general</h1>
+    <p class="parrafo_1">·El tono permite identificar si las notas son graves o agudas.</p>
+    <p class="parrafo_1">·Está relacionado con la frecuencia fundamental del sonido, que se mide en hercios (Hz).</p>
+    <p class="parrafo_1">·Una frecuencia fundamental baja corresponde a un tono más grave, mientras que una frecuencia fundamental elevada corresponde a un tono más agudo.</p>
+</section>
+<section class="recuadro">
+    <h1>4. Intensidad del sonido</h1>
+    <p class="parrafo_1">Se relaciona con la amplitud de la onda sonora.</p>
+    <p class="parrafo_1">Si la amplitud aumenta, generalmente aumenta la intensidad del sonido; si disminuye, el sonido se percibe más débil.</p>
+    <p class="parrafo_1">Esta característica permitirá estudiar si el canto mantiene una intensidad constante o presenta variaciones.</p>
+    <h1>¿Cómo se obtuvo los datos del canto?</h1>
+    <p class="parrafo_1">Como frecuencia de referencia se eligió la nota Re5 (D5), equivalente aproximadamente a 587.33 Hz bajo la afinación musical de referencia habitual. Este valor se utilizará como una frecuencia hipotética para representar una nota del canto. No debe interpretarse como la frecuencia única de toda la melodía ni como una medición exacta de la voz del personaje. También se estableció un tempo de referencia de 85 BPM (pulsaciones por minuto), con el que podemos calcular la duración de los pulsos y de una nota de tres tiempos. Los valores seleccionados son:</p>
+    <p class="parrafo_1">·Frecuencia: 587.33 Hz</p>
+    <p class="parrafo_1">·Nota musical: Re5 (D5)</p>
+    <p class="parrafo_1">·Periodo: aproximadamente 0.00170 segundos.</p>
+    <p class="parrafo_1">·Tempo de referencia: 85 BPM.</p>
+    <p class="parrafo_1">·Amplitud: 1</p>
+    <p class="parrafo_1">·Duración de un pulso: aproximadamente 0.706 segundos.</p>
+    <p class="parrafo_1">·Duración de una nota de tres tiempos: aproximadamente 2.12 segundos.</p>
+</section>
+
+<section class="recuadro seccion-modelado">
+
+    <h1>4.2. Modelado y graficación de la onda sonora.</h1>
+
+    <p class="parrafo_1">
+        Para representar matemáticamente el sonido utilizaremos
+        una función senoidal, debido a que permite modelar las
+        oscilaciones periódicas de una onda sonora.
+    </p>
+
+    <div class="formula-principal">
+        <span class="formula-etiqueta">FUNCIÓN GENERAL</span>
+        <p>f(t) = A sen(2πft + φ)</p>
+    </div>
+
+    <p class="parrafo_1">Donde:</p>
+
+    <ul class="variables-modelo">
+        <li><strong>A:</strong> amplitud de la onda.</li>
+        <li><strong>f:</strong> frecuencia sonora, medida en Hertz.</li>
+        <li><strong>t:</strong> tiempo, medido en segundos.</li>
+        <li><strong>φ:</strong> desplazamiento de fase, medido en radianes.</li>
+    </ul>
+
+    <p class="parrafo_1">
+        Para nuestro modelo estableceremos una amplitud de 1,
+        una frecuencia de 587.33 Hz y una fase inicial de
+        0 radianes.
+    </p>
+
+    <div class="tabla-formula">
+
+        <div class="fila-formula">
+            <span>Función final</span>
+            <strong>f(t) = A sen(2πft)</strong>
+        </div>
+
+        <div class="fila-formula">
+            <span>Sustitución</span>
+            <strong>f(t) = 1 sen(2π(587.33)t)</strong>
+        </div>
+
+        <div class="fila-formula resultado">
+            <span>Simplificada</span>
+            <strong>f(t) = sen(1174.66πt)</strong>
+        </div>
+
+    </div>
+
+    <div class="grafica-seccion">
+
+        <div class="grafica-encabezado">
+            <div>
+                <span class="grafica-subtitulo">REPRESENTACIÓN MATEMÁTICA</span>
+                <h2>Comportamiento de la onda sonora</h2>
+                <p>
+                    Visualización de la función senoidal
+                    correspondiente a la nota Re5 (D5).
+                </p>
+            </div>
+
+            <div class="indicador-grafica">
+                <span class="indicador-punto"></span>
+                Señal activa
+            </div>
+        </div>
+
+        <div class="datos-grafica">
+
+            <div class="dato">
+                <span>Frecuencia</span>
+                <strong>587.33 <small>Hz</small></strong>
+            </div>
+
+            <div class="dato">
+                <span>Amplitud</span>
+                <strong>1</strong>
+            </div>
+
+            <div class="dato">
+                <span>Periodo</span>
+                <strong>1.70 <small>ms</small></strong>
+            </div>
+
+            <div class="dato">
+                <span>Fase inicial</span>
+                <strong>0 <small>rad</small></strong>
+            </div>
+
+        </div>
+
+        <div class="grafica-contenedor">
+            <canvas id="graficaSonido"></canvas>
+        </div>
+
+        <div class="leyenda-grafica">
+            <span><i class="leyenda-onda"></i> Onda senoidal</span>
+            <span><i class="leyenda-amplitud"></i> Amplitud máxima</span>
+        </div>
+
+        <div class="formula-grafica">
+            f(t) = sen(1174.66πt)
+        </div>
+
+    </div>
+
+    <div class="interpretacion-grafica">
+
+        <h2>Interpretación de la gráfica</h2>
+
+        <p class="parrafo_1">
+            La gráfica muestra una onda senoidal que oscila
+            entre los valores máximos de 1 y -1, manteniendo
+            una amplitud constante. Debido a su frecuencia de
+            587.33 Hz, la onda completa aproximadamente
+            587 ciclos en un segundo.
+        </p>
+
+        <p class="parrafo_1">
+            Cada oscilación tiene una duración aproximada
+            de 0.00170 segundos. Esto permite observar que
+            las frecuencias elevadas producen más oscilaciones
+            en un mismo intervalo de tiempo.
+        </p>
+
+    </div>
+
+</section>
+<section class="recuadro">
+
+<section class="periodo-container">
+
+    <h2>Cálculo del período de la onda</h2>
+
+    <p class="parrafo_1">
+        El período representa el tiempo que tarda la onda
+        en completar un ciclo. Se calcula dividiendo uno
+        entre la frecuencia.
+    </p>
+
+    <div class="periodo-contenido">
+
+        <div class="periodo-formulas">
+
+            <div class="formula-card">
+                <span>Fórmula general</span>
+                <h3>T = 1 / f</h3>
+            </div>
+
+            <div class="formula-card">
+                <span>Sustitución</span>
+                <h3>T = 1 / 587.33</h3>
+            </div>
+
+            <div class="formula-card resultado">
+                <span>Resultado</span>
+                <h3>T ≈ 0.00170 s</h3>
+                <small>Equivalente a 1.70 milisegundos</small>
+            </div>
+
+        </div>
+
+        <div class="periodo-grafica">
+
+            <div class="grafica-titulo">
+                <h3>Representación de un ciclo</h3>
+                <span>Onda senoidal</span>
+            </div>
+
+            <canvas id="graficaPeriodo"></canvas>
+
+            <div class="periodo-datos">
+                <div>
+                    <strong>587.33 Hz</strong>
+                    <span>Frecuencia</span>
+                </div>
+
+                <div>
+                    <strong>0.00170 s</strong>
+                    <span>Período</span>
+                </div>
+
+                <div>
+                    <strong>1 ciclo</strong>
+                    <span>Oscilación</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="parrafo_1">
+        Esto significa que la onda completa aproximadamente
+        587.33 ciclos en un segundo y que cada ciclo dura
+        alrededor de 0.00170 segundos.
+    </p>
+
+</section>
+</section>
+<section class="recuadro">
+    <section class="recuadro">
+
+    <h2>Primera derivada: velocidad de vibración</h2>
+
+    <p>
+        Al derivar la función original obtenemos:
+    </p>
+
+    <div class="derivada-contenido">
+
+        <!-- Fórmulas -->
+        <div class="derivada-formulas">
+
+            <div class="derivada-formula">
+                <span>Primera derivada</span>
+                <h3>
+                    f′(t) = 2π(587.33)cos(2π(587.33)t)
+                </h3>
+            </div>
+
+            <div class="derivada-formula resultado">
+                <span>Resultado simplificado</span>
+                <h3>
+                    f′(t) = 1174.66πcos(1174.66πt)
+                </h3>
+            </div>
+
+        </div>
+
+        <!-- Gráfica -->
+        <div class="derivada-grafica">
+
+            <h3>Gráfica de la primera derivada</h3>
+
+            <p>Representación de la función coseno</p>
+
+            <canvas id="graficaDerivada"></canvas>
+
+        </div>
+
+    </div>
+
+</section>
+</section>
+<section class="recuadro">
+    <div class="aceleracion-contenedor">
+
+    <h2>Segunda derivada: aceleración de vibración</h2>
+
+    <p class="parrafo_1">
+        Representación gráfica de la aceleración de la onda sonora
+        mediante la segunda derivada de la función original.
+    </p>
+
+    <div class="aceleracion-formula">
+        <p>Función de aceleración:</p>
+        <strong>f''(t) = −(2π · 587.33)² sen(2π · 587.33t)</strong>
+        <span>f''(t) = −(1174.66π)² sen(1174.66πt)</span>
+    </div>
+
+    <div class="aceleracion-grafica">
+        <canvas id="graficaAceleracion"></canvas>
+    </div>
+
+    <div class="aceleracion-datos">
+        <div>
+            <span>Frecuencia</span>
+            <strong>587.33 Hz</strong>
+        </div>
+        <div>
+            <span>Frecuencia angular</span>
+            <strong>3689.1 rad/s</strong>
+        </div>
+        <div>
+            <span>Aceleración máxima</span>
+            <strong id="aceleracionMaxima">13.61 millones</strong>
+        </div>
+    </div>
+
+    <p class="aceleracion-nota">
+        La segunda derivada representa cómo cambia la velocidad
+        de vibración con respecto al tiempo.
+    </p>
+
+</div>
+</section>
+<section class="recuadro">
+    <h1>Interpretación del Modelo</h1>
+    <p class="parrafo_1">La función permite representar una onda sonora periódica con una frecuencia de 587.33 Hz y estudiar sus características mediante el cálculo diferencial.</p>
+    <p class="parrafo_1">La primera derivada permite analizar la rapidez con la que cambia la onda, mientras que la segunda derivada permite estudiar su aceleración.</p>
+    <p class="parrafo_1">Es importante señalar que se trata de un modelo simplificado de una nota musical y no de una reproducción exacta del canto de Jigglypuff. El canto real contiene diferentes notas, variaciones de intensidad y duraciones.</p>
+    <p class="parrafo_1">Asimismo, las derivadas permiten estudiar el comportamiento matemático de la onda, pero no determinan si un sonido puede inducir el sueño. La relación con las ondas Delta se mantiene como una conexión interdisciplinaria entre la física del sonido y la neurociencia.</p>
+</section>
+</html>

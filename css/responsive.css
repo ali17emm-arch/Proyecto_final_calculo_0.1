@@ -1,0 +1,532 @@
+/* =====================================================================
+   responsive.css  -  Adaptación a teléfono y tablet para TODO el sitio
+
+   IMPORTANTE: debe ser el ÚLTIMO <link rel="stylesheet"> de cada página.
+   Reemplaza a movil.css (no enlaces los dos).
+
+   No cambia colores ni el diseño de computadora: solo tamaños,
+   espacios y distribución.
+
+   Se usa !important donde hace falta ganarle a:
+     - los estilos style="..." escritos en el HTML
+     - las reglas "body > section.recuadro:first-of-type / :last-of-type"
+       de estilo.css, que afectan a varias páginas
+   No se usa en fondos ni bordes de .recuadro para respetar colores.css
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. REGLAS SEGURAS PARA CUALQUIER PANTALLA
+   ===================================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+img, video, canvas, svg {
+    max-width: 100%;
+}
+
+h1, h2, h3, h4, p, li, a, strong, figcaption {
+    overflow-wrap: break-word;
+}
+
+
+/* =====================================================================
+   2. TABLET Y LAPTOP PEQUEÑA (769px a 1100px)
+   estilo.css y limites.css ponen 100px de margen interior al body
+   ===================================================================== */
+
+@media screen and (min-width: 769px) and (max-width: 1100px) {
+
+    body {
+        padding: 72px 32px 32px;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+    }
+}
+
+
+/* =====================================================================
+   3. TELÉFONO Y TABLET VERTICAL (768px o menos)
+   ===================================================================== */
+
+@media screen and (max-width: 768px) {
+
+    /* ---------- 3.1 Base ---------- */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0 !important;
+        padding: 68px 10px 24px !important;
+    }
+
+    main, header, footer, section, div {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    main, header, footer {
+        margin-left: 0;
+        margin-right: 0;
+        padding: 6px 0 !important;
+    }
+
+    /* ---------- 3.2 Textos ---------- */
+    h1 {
+        font-size: 1.5rem !important;
+        line-height: 1.25 !important;
+        margin: 16px 0 !important;
+    }
+
+    h2 {
+        font-size: 1.25rem !important;
+        line-height: 1.3 !important;
+    }
+
+    h3 {
+        font-size: 1.1rem !important;
+        line-height: 1.35;
+    }
+
+    p, li {
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+
+    .parrafo_1,
+    .parrafo_2 {
+        font-size: 1rem !important;
+        line-height: 1.65 !important;
+        text-align: left !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .Matematicas {
+        font-size: 1.4rem;
+    }
+
+    ul {
+        padding-left: 22px;
+    }
+
+    /* Fórmulas con style="font-size: ..." dentro del HTML */
+    p[style*="font-size"],
+    h1[style*="font-size"] {
+        font-size: 1.1rem !important;
+        line-height: 1.7 !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* "Canto de Jigglypuff" en la página del problema */
+    h2[style*="font-size"] {
+        font-size: 1.8rem !important;
+    }
+
+    /* ---------- 3.3 Menú (conserva sus colores originales) ---------- */
+    .menu {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        padding: 0 !important;
+    }
+
+    .menu summary {
+        width: 48px;
+        height: 48px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .menu ul {
+        width: min(300px, calc(100vw - 20px));
+        max-height: calc(100vh - 90px);
+        max-height: calc(100dvh - 90px);
+        overflow-y: auto;
+        margin: 8px 0 0;
+    }
+
+    .menu li {
+        margin: 0;
+    }
+
+    .menu ul li a {
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    /* ---------- 3.4 Recuadros (incluye Conclusión y Referencias) ---------- */
+    .recuadro,
+    body > section.recuadro:first-of-type,
+    body > section.recuadro:last-of-type {
+        width: 100% !important;
+        margin: 14px 0 !important;
+        padding: 14px 12px !important;
+    }
+
+    .recuadro .recuadro {
+        padding: 8px 4px !important;
+    }
+
+    .internos {
+        margin: 12px 0;
+        padding: 0;
+    }
+
+    body > section.recuadro:first-of-type header,
+    body > section.recuadro:last-of-type header {
+        margin-bottom: 12px;
+    }
+
+    body > section.recuadro:first-of-type h1,
+    body > section.recuadro:last-of-type h1 {
+        font-size: 1.35rem !important;
+        padding-bottom: 10px;
+    }
+
+    body > section.recuadro:first-of-type .parrafo_1,
+    body > section.recuadro:last-of-type .parrafo_1 {
+        font-size: 1rem !important;
+        margin-bottom: 14px;
+    }
+
+    /* Referencias APA (solo página 7): letra menor y enlaces que se cortan */
+    body:has(> section.recuadro:first-of-type > header) > section.recuadro:last-of-type .parrafo_1 {
+        font-size: 0.9rem !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* CONFLICTO CORREGIDO: estilo.css pinta distinto el primer y último
+       recuadro de TODAS las páginas, aunque era solo para la Conclusión.
+       Aquí vuelven a verse como los demás en las otras páginas. */
+    body:not(:has(> section.recuadro:first-of-type > header)) > section.recuadro:first-of-type,
+    body:not(:has(> section.recuadro:first-of-type > header)) > section.recuadro:last-of-type {
+        background-color: #eaf2f8;
+        border: 2px solid #1b3a63;
+        border-radius: 10px;
+        box-shadow: none;
+    }
+
+    body:not(:has(> section.recuadro:first-of-type > header)) > section.recuadro:first-of-type h1,
+    body:not(:has(> section.recuadro:first-of-type > header)) > section.recuadro:last-of-type h1 {
+        border-bottom: none;
+        padding-bottom: 0;
+        margin: 14px 0 !important;
+    }
+
+    /* Mismo grosor de letra en todos los recuadros */
+    .recuadro .parrafo_1 {
+        font-weight: normal;
+    }
+
+    /* ---------- 3.5 Imágenes y tablas ---------- */
+    img {
+        height: auto;
+    }
+
+    .contenedor {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        margin: 12px 0;
+    }
+
+    .contenedor .imagen {
+        width: 100%;
+    }
+
+    table {
+        width: 100%;
+        margin: 14px 0;
+        table-layout: fixed;
+    }
+
+    th, td {
+        padding: 8px 6px;
+        font-size: 0.9rem;
+        overflow-wrap: anywhere;
+    }
+
+    /* ---------- 3.6 Botones de secciones (Funciones utilizadas) ---------- */
+    .nav-secciones {
+        flex-direction: column;
+        gap: 10px;
+        margin: 10px 0;
+        padding: 10px;
+    }
+
+    .nav-secciones a {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .recuadro,
+    body > section.recuadro:first-of-type {
+        scroll-margin-top: 72px;
+    }
+
+    #primero {
+        padding: 14px 12px;
+    }
+
+    /* ---------- 3.7 Gráfica y fórmula en vivo (Cálculo Diferencial) ---------- */
+    .grafica {
+        position: relative;
+        width: 100%;
+        height: 260px;
+        margin: 12px 0;
+    }
+
+    .formula-actual {
+        padding: 12px 8px;
+    }
+
+    .formula-general {
+        font-size: 1.05rem !important;
+        text-align: center;
+    }
+
+    .resultado-onda {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .resultado-onda div {
+        min-width: 0;
+        padding: 8px 4px;
+    }
+
+    /* ---------- 3.8 Frecuencia sonora ---------- */
+    .seccion-frecuencia {
+        width: 100%;
+        margin: 18px 0;
+        padding: 10px 8px;
+    }
+
+    .panel-frecuencia {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .informacion-frecuencia,
+    .grafica-frecuencia,
+    .comparacion-ondas {
+        padding: 14px 10px;
+    }
+
+    .contenedor-grafica {
+        height: 260px;
+    }
+
+    #controlFrecuencia {
+        height: 36px;
+    }
+
+    .botones-frecuencia {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .botones-frecuencia button {
+        padding: 10px 4px;
+    }
+
+    .datos-frecuencia {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .aclaracion-cerebral {
+        padding: 14px 12px;
+    }
+
+    .aclaracion-cerebral p {
+        text-align: left;
+    }
+
+    /* ---------- 3.9 Ondas cerebrales (Neurociencia) ---------- */
+    .ondas-interactivas {
+        margin: 18px 0;
+        padding: 14px 8px;
+    }
+
+    .ondas-etiqueta {
+        letter-spacing: 1px;
+    }
+
+    .reproductor-ondas,
+    .ondas-panel {
+        padding: 12px 8px;
+    }
+
+    .ondas-selector,
+    .audio-controles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .onda-btn,
+    .audio-btn {
+        width: 100%;
+        padding: 12px 6px;
+    }
+
+    .onda-btn:last-child,
+    .audio-btn:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .ondas-datos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Solo la caja de Neurociencia (6grafica.css usa la misma clase) */
+    .ondas-panel .grafica-contenedor {
+        height: auto;
+        padding: 12px 8px;
+    }
+
+    #graficaOndas {
+        height: 180px;
+    }
+
+    /* ---------- 3.10 Página de Jigglypuff ---------- */
+    .seccion-modelado,
+    .grafica-seccion,
+    .periodo-container,
+    .aceleracion-contenedor {
+        width: 100%;
+        margin: 14px 0;
+        padding: 12px 8px;
+    }
+
+    .formula-principal {
+        padding: 16px 8px;
+    }
+
+    .formula-principal p {
+        font-size: 1.25rem;
+    }
+
+    .variables-modelo {
+        padding-left: 22px;
+    }
+
+    .fila-formula {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 12px 8px;
+        text-align: center;
+    }
+
+    .datos-grafica {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    /* Solo la gráfica principal de Jigglypuff */
+    .grafica-seccion .grafica-contenedor {
+        height: 250px;
+    }
+
+    .formula-grafica {
+        font-size: 1rem;
+        padding: 12px 6px;
+    }
+
+    .interpretacion-grafica {
+        padding: 14px 12px;
+    }
+
+    .periodo-contenido,
+    .derivada-contenido {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .periodo-grafica,
+    .derivada-grafica {
+        padding: 12px 8px;
+    }
+
+    .formula-card,
+    .derivada-formula {
+        padding: 12px 10px;
+    }
+
+    .formula-card h3,
+    .derivada-formula h3 {
+        overflow-wrap: anywhere;
+    }
+
+    .periodo-datos,
+    .aceleracion-datos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aceleracion-grafica {
+        height: 270px;
+    }
+
+    #graficaDerivada {
+        height: 280px;
+    }
+
+    /* ---------- 3.11 Tamaños comunes de datos y botones ---------- */
+    .dato {
+        padding: 12px 6px;
+        overflow-wrap: anywhere;
+    }
+
+    .dato strong {
+        display: block;
+        font-size: 1rem;
+    }
+
+    button {
+        min-height: 44px;
+        touch-action: manipulation;
+    }
+}
+
+
+/* =====================================================================
+   4. TELÉFONOS MUY ANGOSTOS (380px o menos)
+   ===================================================================== */
+
+@media screen and (max-width: 380px) {
+
+    h1 {
+        font-size: 1.3rem !important;
+    }
+
+    h2[style*="font-size"] {
+        font-size: 1.5rem !important;
+    }
+
+    p[style*="font-size"],
+    h1[style*="font-size"] {
+        font-size: 1rem !important;
+    }
+
+    .botones-frecuencia,
+    .datos-frecuencia,
+    .datos-grafica,
+    .resultado-onda {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
